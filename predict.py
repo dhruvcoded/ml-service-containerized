@@ -7,6 +7,9 @@ import requests
 from pathlib import Path
 from tensorflow.keras.utils import img_to_array
 import keras
+from tensorflow.keras.applications import resnet50
+from tensorflow.keras.applications import ResNet50
+
 
 
 # --- add at top of file, after imports ---
@@ -148,7 +151,8 @@ def preprocess_image(img_bytes):
         img_array = np.expand_dims(img_array, axis=0)
         
         # Apply ResNet50 preprocessing
-        img_array = keras.applications.resnet50.preprocess_input(img_array)
+        img_array = resnet50.preprocess_input(img_array)
+
         
         return img_array
     finally:
