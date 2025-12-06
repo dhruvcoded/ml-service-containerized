@@ -5,6 +5,9 @@ from flask import Flask, request, jsonify
 import tensorflow as tf
 import requests
 from pathlib import Path
+from tensorflow.keras.utils import img_to_array
+import keras
+
 
 # --- add at top of file, after imports ---
 MODEL_FILENAME = "model.h5"
@@ -139,10 +142,7 @@ def preprocess_image(img_bytes):
         # Resize to 224x224 (ResNet50 input size)
         img = img.resize((224, 224))
         
-        # Import keras preprocessing dynamically
-        import keras
-        # Convert to array using Keras
-        img_array = keras.preprocessing.image.img_to_array(img)
+        img_array = img_to_array(img)
         
         # Expand dimensions to match model input (1, 224, 224, 3)
         img_array = np.expand_dims(img_array, axis=0)
